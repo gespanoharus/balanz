@@ -24,27 +24,43 @@ button:disabled{cursor:not-allowed}
 .opt:hover{background:#F2F4F7 !important}
 .scroll{scrollbar-width:thin;scrollbar-color:#C4CBD6 transparent}
 a{color:#1F4E9A}a:hover{color:#163A73}
+
+@media (max-width: 900px){
+.p-head,.p-body,.p-foot{padding-left:24px !important;padding-right:24px !important}
+}
+@media (max-width: 600px){
+.panel{border-radius:16px 16px 0 0 !important}
+.p-head{padding:16px !important}
+.p-head h1{font-size:18px !important}
+.p-body{padding:16px !important}
+.sec{padding-left:16px !important;padding-right:16px !important}
+.dl{font-size:13px !important;column-gap:8px !important}
+.drow{grid-template-columns:minmax(0,1fr) 88px !important;gap:8px !important}
+.p-foot{flex-direction:column;align-items:stretch !important;gap:16px !important;padding:16px !important}
+.p-foot .btns>button{flex:1}
+.code-row{gap:8px !important}
+}
 </style>
 </helmet>
-<div style="width: 100%; height: 100vh; box-sizing: border-box; background: #FFFFFF; font-family: 'Nunito', system-ui, sans-serif; color: #344054; display: flex; flex-direction: column; border-radius: 16px 0 0 16px; overflow: clip">
+<div class="panel" style="width: 100%; height: 100vh; box-sizing: border-box; background: #FFFFFF; font-family: 'Nunito', system-ui, sans-serif; color: #344054; display: flex; flex-direction: column; border-radius: 16px 0 0 16px; overflow: clip">
 
-  <header style="display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; border-bottom: 1px solid #E4E7EC; flex-shrink: 0">
+  <header class="p-head" style="display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; border-bottom: 1px solid #E4E7EC; flex-shrink: 0">
     <h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #344054">Transferencia de Títulos</h1>
     <button aria-label="Cerrar" style="width: 40px; height: 40px; border: 0; background: transparent; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #98A2B3">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg>
     </button>
   </header>
 
-  <div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 32px">
+  <div class="scroll p-body" style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 32px">
     <div style="display: flex; flex-direction: column; border: 1px solid #D0D5DD; border-radius: 16px">
-      <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; padding: 16px 24px; border-bottom: 1px solid #E4E7EC; font-size: 14px; font-weight: 700; color: #1F3A6E">
+      <div class="sec" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; padding: 16px 24px; border-bottom: 1px solid #E4E7EC; font-size: 14px; font-weight: 700; color: #1F3A6E">
         <span>Comitente</span>
         <span>TITULAR 1 CON NOMBRE APELLIDO Y/O TITULAR 2 CON NOMBRE APELLIDO</span>
         <span>Cuenta id 1767179</span>
       </div>
-      <section style="flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; padding: 16px 24px 24px; border-bottom: 1px solid #E4E7EC">
+      <section class="sec" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; padding: 16px 24px 24px; border-bottom: 1px solid #E4E7EC">
         <h2 style="margin: 0; font-size: 16px; font-weight: 800; color: #1F3A6E">Datos de la operación</h2>
-        <dl style="margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); row-gap: 8px; column-gap: 16px; font-size: 14px; line-height: 24px">
+        <dl class="dl" style="margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); row-gap: 8px; column-gap: 16px; font-size: 14px; line-height: 24px">
           <dt style="color: #475467; font-weight: 600">Fecha</dt><dd style="margin: 0; text-align: right; color: #1F3A6E; font-weight: 700">04/12/2026 16:42:06</dd>
           <dt style="color: #475467; font-weight: 600">Tipo de transferencia</dt><dd style="margin: 0; text-align: right; color: #1F3A6E; font-weight: 700">Emisor</dd>
           <dt style="color: #475467; font-weight: 600">Plazo</dt><dd style="margin: 0; text-align: right; color: #1F3A6E; font-weight: 700">Inmediata</dd>
@@ -57,7 +73,7 @@ a{color:#1F4E9A}a:hover{color:#163A73}
           <dt style="color: #475467; font-weight: 600">Cantidad total</dt><dd style="margin: 0; text-align: right; color: #1F3A6E; font-weight: 700">{{total}} nominales</dd>
         </dl>
       </section>
-      <section style="display: flex; flex-direction: column; gap: 16px; padding: 16px 24px; border-bottom: 1px solid #E4E7EC">
+      <section class="sec" style="display: flex; flex-direction: column; gap: 16px; padding: 16px 24px; border-bottom: 1px solid #E4E7EC">
         <h2 style="flex-shrink: 0; margin: 0; font-size: 16px; font-weight: 800; color: #1F3A6E">Detalle por especie</h2>
         <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px">
           <sc-if value="{{showChips}}" hint-placeholder-val="{{ true }}">
@@ -69,7 +85,7 @@ a{color:#1F4E9A}a:hover{color:#163A73}
           </sc-if>
           <div tabindex="0" aria-label="Detalle por especie" class="scroll" style="max-height: 320px; overflow-y: auto; border-top: 1px solid #E4E7EC">
             <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
-              <div style="display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: center; min-height: 32px; border-bottom: 1px solid #F2F4F7; font-size: 14px; line-height: 24px">
+              <div class="drow" style="display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: center; min-height: 32px; border-bottom: 1px solid #F2F4F7; font-size: 14px; line-height: 24px">
                 <span title="{{r.full}}" style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #1F3A6E; font-weight: 700">{{r.full}}</span>
                 <span style="text-align: right; color: #1F3A6E; font-weight: 700">{{r.qty}}</span>
               </div>
@@ -80,7 +96,7 @@ a{color:#1F4E9A}a:hover{color:#163A73}
       <section style="flex-shrink: 0; padding: 24px">
         <div style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 24px">
           <span id="codigo-label" style="font-size: 16px; color: #344054">Ingrese su código de operación de cuatro digitos</span>
-          <div role="group" aria-labelledby="codigo-label" style="display: flex; gap: 16px">
+          <div class="code-row" role="group" aria-labelledby="codigo-label" style="display: flex; gap: 16px">
             <sc-for list="{{digits}}" as="d" hint-placeholder-count="4">
               <input type="password" inputMode="numeric" maxLength="1" aria-label="{{d.label}}" value="{{d.value}}" onChange="{{d.onChange}}" style="width: 56px; height: 40px; border: 0; border-bottom: 2px solid #1F3A6E; background: transparent; text-align: center; font-family: inherit; font-size: 20px; font-weight: 700; color: #1F3A6E; padding: 0">
             </sc-for>
@@ -90,12 +106,12 @@ a{color:#1F4E9A}a:hover{color:#163A73}
     </div>
   </div>
 
-  <footer style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 32px 24px; background: #FFFFFF; border-top: 1px solid #E4E7EC">
+  <footer class="p-foot" style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 32px 24px; background: #FFFFFF; border-top: 1px solid #E4E7EC">
     <div style="max-width: 400px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; line-height: 16px; color: #344054">
       <span style="font-weight: 700">S.E.U.O. (Salvo error u omisión)</span>
       <span>Los Valores son estimados. Los valores finales de la operación serán informados en el boleto luego de la ejecución.</span>
     </div>
-    <div style="flex-shrink: 0; display: flex; gap: 16px">
+    <div class="btns" style="flex-shrink: 0; display: flex; gap: 16px">
       <button style="height: 40px; padding: 0 16px; border: 1px solid #1F3F7A; background: #FFFFFF; color: #1F3F7A; border-radius: 8px; font-size: 16px; font-weight: 600">Volver</button>
       <button disabled="{{cannotConfirm}}" style="{{ctaStyle}}">Confirmar</button>
     </div>

@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mobile · Selector abierto</title>
+<style>x-dc{display:none}html,body{margin:0}#dc-root{margin:0 auto}#dc-root>div{height:100% !important}</style>
+<script src="dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F4F7}
+input:focus,textarea:focus{outline:none;border-bottom-color:#1F4E9A !important}
+input::placeholder,textarea::placeholder{color:#98A2B3}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+.field .clear{opacity:0;transition:opacity .15s}
+.field:hover .clear,.field:focus-within .clear{opacity:1}
+.clear:hover{background:#D0D5DD !important}
+.clear-btn:hover{border-color:#B42318 !important;color:#B42318 !important;background:#FEF3F2 !important}
+.opt:hover{background:#F2F4F7 !important}
+.scroll{scrollbar-width:thin;scrollbar-color:#C4CBD6 transparent}
+@keyframes pulse{50%{opacity:.45}}
+.skel{background:#E4E7EC;border-radius:8px;animation:pulse 1.2s ease-in-out infinite}
+.retry:hover{background:#F2F4F7 !important}
+a{color:#1F4E9A}a:hover{color:#163A73}
+@media (max-width: 900px){
+.p-head,.p-body{padding-left:24px !important;padding-right:24px !important}
+.p-foot{padding-left:24px !important;padding-right:24px !important}
+.adj-text{white-space:normal !important;text-align:center;line-height:20px}
+}
+@media (max-width: 600px){
+.panel{border-radius:16px 16px 0 0 !important}
+.p-head{padding:16px !important}
+.p-head h1{font-size:18px !important}
+.p-body{padding:16px !important}
+.sec{padding-left:16px !important;padding-right:16px !important}
+.datos{grid-template-columns:minmax(0,1fr) !important}
+.comit{flex-direction:column;align-items:flex-start !important;gap:8px !important}
+.comit>div{max-width:100%}
+.thead{grid-template-columns:minmax(0,1fr) 32px !important}
+.thead>:not(:first-child):not(:last-child){display:none !important}
+.trow{grid-template-columns:minmax(0,1fr) 128px 32px !important;row-gap:4px !important}
+.trow>:first-child{grid-column:1/-1}
+.trow>input{grid-column:2}
+.trow>button{grid-column:3}
+.tdisp{text-align:left !important;font-size:13px !important}
+.tdisp{white-space:nowrap}.tdisp::before{content:"Disp. ";color:#667085}
+.p-foot{padding:16px !important}
+.cta-row>button{flex:1}
+.tbl{height:448px !important}
+}
+
+</style>
+</helmet>
+<div class="panel" style="width: 100%; height: 100vh; box-sizing: border-box; background: #FFFFFF; font-family: 'Nunito', system-ui, sans-serif; color: #344054; display: flex; flex-direction: column; border-radius: 16px 0 0 16px; overflow: clip">
+
+  <header class="p-head" style="display: flex; align-items: center; justify-content: space-between; padding: 24px 32px; border-bottom: 1px solid #E4E7EC; flex-shrink: 0">
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #344054">Transferencia de Títulos</h1>
+    <button aria-label="Cerrar" style="width: 40px; height: 40px; border: 0; background: transparent; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #98A2B3">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg>
+    </button>
+  </header>
+
+  <div class="scroll p-body" style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 32px">
+    <div style="display: flex; flex-direction: column; border: 1px solid #D0D5DD; border-radius: 16px">
+
+      <div class="comit" style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 16px 24px; border-bottom: 1px solid #E4E7EC">
+        <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px">
+          <span style="font-weight: 700; color: #344054">Comitente</span>
+          <span title="701309 | TITULAR 1 CON NOMBRE APELLIDO Y/O TITULAR 2" style="color: #1F3A6E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">ID cuenta 1767179 | Comitente 701309 | TITULAR 1 CON NOMBRE APELLIDO Y/O TITULAR 2</span>
+        </div>
+        <span style="flex-shrink: 0; padding: 4px 8px; border-radius: 8px; background: #E4ECF7; font-size: 12px; font-weight: 700; color: #1F3A6E">BCV | FÍSICA</span>
+      </div>
+
+      <section class="datos sec" style="flex-shrink: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 16px; padding: 16px 24px 24px; border-bottom: 1px solid #E4E7EC">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span id="tipo-label" style="font-size: 14px; font-weight: 700; color: #475467">Tipo de transferencia</span>
+          <div role="tablist" aria-labelledby="tipo-label" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #F2F4F7; border-radius: 8px">
+            <button role="tab" aria-selected="{{emisoraSel}}" onClick="{{pickEmisora}}" style="{{emisoraStyle}}">Emisora</button>
+            <button role="tab" aria-selected="{{receptoraSel}}" onClick="{{pickReceptora}}" style="{{receptoraStyle}}">Receptora</button>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; position: relative">
+          <span id="pais-label" style="font-size: 14px; font-weight: 700; color: #475467">País de la contraparte</span>
+          <button aria-haspopup="listbox" aria-expanded="{{paisOpenAttr}}" aria-labelledby="pais-label" onClick="{{togglePais}}" style="{{paisTriggerStyle}}">
+            <span>{{pais}}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#475467" stroke-width="1.5" aria-hidden="true" style="{{chevronStyle}}"><path d="M4 6l4 4 4-4"></path></svg>
+          </button>
+          <sc-if value="{{paisOpen}}" hint-placeholder-val="{{ false }}">
+            <div role="listbox" aria-labelledby="pais-label" class="scroll" style="position: absolute; top: 80px; left: 0; right: 0; z-index: 10; display: flex; flex-direction: column; padding: 8px; max-height: 288px; overflow-y: auto; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 8px; box-shadow: 0 8px 24px rgba(16,24,40,.12)">
+              <sc-for list="{{paises}}" as="c" hint-placeholder-count="6">
+                <button role="option" aria-selected="{{c.selAttr}}" onClick="{{c.pick}}" style="{{c.style}}">
+                  <span>{{c.name}}</span>
+                  <sc-if value="{{c.sel}}" hint-placeholder-val="{{ false }}">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F4E9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>
+                  </sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; position: relative">
+          <span id="agente-label" style="font-size: 14px; font-weight: 700; color: #475467">{{agenteLabel}}</span>
+          <button aria-haspopup="listbox" aria-expanded="{{agenteOpenAttr}}" aria-labelledby="agente-label" onClick="{{toggleAgente}}" style="{{agenteTriggerStyle}}">
+            <span style="{{agenteTextStyle}}">{{agenteText}}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#475467" stroke-width="1.5" aria-hidden="true" style="{{agenteChevron}}"><path d="M4 6l4 4 4-4"></path></svg>
+          </button>
+          <sc-if value="{{agenteErr}}" hint-placeholder-val="{{ false }}">
+            <span role="alert" style="font-size: 12px; font-weight: 600; color: #B42318">Elegí el agente de la contraparte</span>
+          </sc-if>
+          <sc-if value="{{agenteOpen}}" hint-placeholder-val="{{ false }}">
+            <div role="listbox" aria-labelledby="agente-label" class="scroll" style="position: absolute; top: 80px; left: 0; right: 0; z-index: 10; display: flex; flex-direction: column; padding: 8px; max-height: 288px; overflow-y: auto; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 8px; box-shadow: 0 8px 24px rgba(16,24,40,.12)">
+              <sc-for list="{{agentes}}" as="a" hint-placeholder-count="5">
+                <button role="option" aria-selected="{{a.selAttr}}" onClick="{{a.pick}}" style="{{a.style}}">
+                  <span>{{a.name}}</span>
+                  <sc-if value="{{a.sel}}" hint-placeholder-val="{{ false }}">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F4E9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>
+                  </sc-if>
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 14px; font-weight: 700; color: #475467">{{comitenteLabel}}</span>
+          <input type="text" inputMode="numeric" placeholder="Ingresá el número de comitente" value="{{comitente}}" onChange="{{onComitente}}" aria-invalid="{{comitenteInvalid}}" style="{{comitenteStyle}}">
+          <sc-if value="{{comitenteErr}}" hint-placeholder-val="{{ false }}">
+            <span role="alert" style="font-size: 12px; font-weight: 600; color: #B42318">Ingresá el número de comitente</span>
+          </sc-if>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 14px; font-weight: 700; color: #475467">Observaciones (opcional)</span>
+          <textarea maxLength="200" rows="2" placeholder="Ingresá una observación para esta operación" style="height: 64px; box-sizing: border-box; resize: none; border: 0; border-bottom: 1px solid #D0D5DD; padding: 8px 0; font-family: inherit; font-size: 16px; line-height: 24px; color: #344054; background: transparent"></textarea>
+        </label>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 14px; font-weight: 700; color: #475467">Adjuntos (opcional)</span>
+          <sc-if value="{{noAdjunto}}" hint-placeholder-val="{{ true }}">
+          <label style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 64px; box-sizing: border-box; padding: 0 16px; border: 1px dashed #667085; border-radius: 8px; cursor: pointer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#344054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18H6a4 4 0 0 1-.6-7.96A6 6 0 0 1 17 8.5a4.5 4.5 0 0 1 1 8.9V17.5"></path><path d="M12 20v-8M9 15l3-3 3 3"></path></svg>
+            <span class="adj-text" style="font-size: 14px; font-weight: 700; color: #344054; white-space: nowrap">Arrastrá un archivo o hacé click para subirlo</span>
+            <input type="file" aria-label="Adjuntar archivo" onChange="{{onFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden">
+          </label>
+          </sc-if>
+          <sc-if value="{{hasAdjunto}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 16px; height: 64px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #F8FAFC">
+              <span style="flex-shrink: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #EAF1FB; color: #1F4E9A">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+              </span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span title="{{adjuntoName}}" style="font-size: 14px; font-weight: 700; color: #1F3A6E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{adjuntoName}}</span>
+                <span style="font-size: 12px; color: #667085">{{adjuntoMeta}}</span>
+              </span>
+              <button class="clear-btn" aria-label="Quitar adjunto" title="Quitar adjunto" onClick="{{removeAdjunto}}" style="flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; color: #475467">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5V3h3v1.5M4 4.5l.6 9h6.8l.6-9M6.75 7v4.5M9.25 7v4.5"></path></svg>
+              </button>
+            </div>
+          </sc-if>
+        </div>
+      </section>
+
+      <section class="sec" style="display: flex; flex-direction: column; gap: 16px; padding: 16px 24px 24px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 800; color: #1F3A6E">{{especiesTitle}}</h2>
+        </div>
+
+        <div id="especie-select" style="flex-shrink: 0; position: relative">
+          <button aria-haspopup="listbox" aria-expanded="{{dropAria}}" aria-controls="resultados" disabled="{{triggerDisabled}}" onClick="{{toggleDrop}}" style="{{triggerStyle}}">
+            <span style="{{triggerTextStyle}}">{{triggerText}}</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#475467" stroke-width="1.5" aria-hidden="true" style="{{chevronDropStyle}}"><path d="M4 6l4 4 4-4"></path></svg>
+          </button>
+          <sc-if value="{{especiesErr}}" hint-placeholder-val="{{ false }}">
+            <span role="alert" style="display: block; margin-top: 8px; font-size: 12px; font-weight: 600; color: #B42318">Seleccioná al menos una especie</span>
+          </sc-if>
+        <sc-if value="{{showDrop}}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; top: 48px; left: 0; right: 0; z-index: 10; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 8px; box-shadow: 0 8px 24px rgba(16,24,40,.12); overflow: hidden">
+            <div style="padding: 8px">
+              <label style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 16px; border: 1px solid #D0D5DD; border-radius: 8px">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#667085" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l3 3"></path></svg>
+                <input type="text" autofocus="" disabled="{{searchDisabled}}" aria-label="Buscar especie" placeholder="Buscar por ticker o nombre" value="{{query}}" onChange="{{onQuery}}" onKeyDown="{{onKeyDown}}" style="flex: 1; min-width: 0; height: 100%; border: 0; font-family: inherit; font-size: 14px; color: #344054; padding: 0; background: transparent">
+                <sc-if value="{{hasQuery}}" hint-placeholder-val="{{ false }}">
+                  <button aria-label="Borrar búsqueda" onMouseDown="{{clearQuery}}" style="width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 12px; background: #E4E7EC; color: #475467">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9"></path></svg>
+                  </button>
+                </sc-if>
+              </label>
+            </div>
+            <sc-if value="{{spLoading}}" hint-placeholder-val="{{ false }}">
+              <div role="status" aria-label="Cargando especies" style="display: flex; flex-direction: column; padding: 8px; border-top: 1px solid #E4E7EC">
+                <sc-for list="{{skelRows}}" as="k" hint-placeholder-count="5">
+                  <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 4px 8px">
+                    <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0">
+                      <span class="skel" style="width: 64px; height: 20px; flex-shrink: 0"></span>
+                      <span class="skel" style="width: 56px; height: 16px; flex-shrink: 0"></span>
+                      <span class="skel" style="{{k.descStyle}}"></span>
+                    </div>
+                    <span class="skel" style="width: 80px; height: 12px; flex-shrink: 0"></span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{spError}}" hint-placeholder-val="{{ false }}">
+              <div role="alert" style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 32px 16px; border-top: 1px solid #E4E7EC; text-align: center">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #B42318">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"></circle><path d="M8 4.75v3.75M8 11h.01"></path></svg>
+                  No se pudieron cargar las especies
+                </div>
+                <button class="retry" onMouseDown="{{retryLoad}}" style="height: 40px; padding: 0 16px; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; font-size: 14px; font-weight: 700; color: #1F3F7A">Reintentar</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{spReady}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 16px; background: #F8FAFC; border-top: 1px solid #E4E7EC; border-bottom: 1px solid #E4E7EC; font-size: 12px; color: #667085">
+              <span>{{resultsLabel}}</span>
+              <sc-if value="{{canAddResults}}" hint-placeholder-val="{{ true }}">
+                <button onMouseDown="{{addResults}}" style="min-height: 32px; padding: 0; border: 0; background: transparent; font-size: 13px; font-weight: 700; color: #1F4E9A">{{addResultsLabel}}</button>
+              </sc-if>
+            </div>
+            <div id="resultados" role="listbox" aria-label="Especies del comitente" class="scroll" style="max-height: 224px; overflow-y: auto; padding: 8px">
+              <sc-for list="{{results}}" as="r" hint-placeholder-count="6">
+                <button role="option" aria-selected="{{r.selAria}}" title="{{r.blockedTitle}}" onMouseDown="{{r.pick}}" class="opt" style="{{r.style}}">
+                  <span style="display: flex; flex-direction: column; min-width: 0; text-align: left">
+                    <span style="display: flex; align-items: baseline; gap: 8px; min-width: 0; line-height: 24px; white-space: nowrap">
+                      <span style="flex-shrink: 0; padding: 0 8px; border-radius: 8px; background: #EEF2F6; font-size: 11px; font-weight: 700; line-height: 20px; color: #475467">{{r.tipo}}</span>
+                      <span style="flex-shrink: 0; font-size: 15px; font-weight: 800; color: #1F4E9A">{{r.tPre}}<mark style="background: #FFE58F; color: inherit; border-radius: 2px">{{r.tHit}}</mark>{{r.tPost}}</span>
+                      <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: #344054">{{r.dPre}}<mark style="background: #FFE58F; color: inherit; border-radius: 2px">{{r.dHit}}</mark>{{r.dPost}}</span>
+                    </span>
+                  </span>
+                  <span style="flex-shrink: 0; display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: {{r.metaColor}}">
+                    <sc-if value="{{r.sel}}" hint-placeholder-val="{{ false }}">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7"></path></svg>
+                    </sc-if>
+                    {{r.meta}}
+                  </span>
+                </button>
+              </sc-for>
+              <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+                <div style="padding: 16px; text-align: center; font-size: 14px; color: #667085">{{noResultsText}}</div>
+              </sc-if>
+            </div>
+            </sc-if>
+          </div>
+        </sc-if>
+        </div>
+
+        <sc-if value="{{agentReset}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="flex-shrink: 0; display: flex; align-items: center; min-height: 40px; padding: 0 16px; background: #FFF6E5; border-radius: 8px; font-size: 14px; color: #7A4A00">Cambiaste el agente: se reinició la selección de especies.</div>
+        </sc-if>
+        <sc-if value="{{hasUndo}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; padding: 0 8px 0 16px; background: #EAF1FB; border-radius: 8px; font-size: 14px; color: #1F3A6E">
+            <span>{{undoLabel}}</span>
+            <button onClick="{{doUndo}}" style="height: 32px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; font-weight: 700; color: #1F4E9A">Deshacer</button>
+          </div>
+        </sc-if>
+        <div class="tbl" style="flex-shrink: 0; height: 392px; display: flex; flex-direction: column; border: 1px solid #E4E7EC; border-radius: 8px; overflow: hidden">
+            <div class="thead" style="flex-shrink: 0; align-items: center; {{headStyle}}">
+              <span>Especie</span>
+              <sc-if value="{{isEmisora}}" hint-placeholder-val="{{ true }}"><span style="text-align: right">Disponible</span></sc-if>
+              <span style="text-align: right">{{qtyHead}}</span>
+              <span style="display: flex; justify-content: flex-end">
+                <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+                  <button class="clear-btn" aria-label="Quitar todas las especies" title="Quitar todas" onClick="{{removeAllSel}}" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; color: #475467">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5V3h3v1.5M4 4.5l.6 9h6.8l.6-9M6.75 7v4.5M9.25 7v4.5"></path></svg>
+                  </button>
+                </sc-if>
+              </span>
+            </div>
+            <div id="lista-seleccionadas" aria-label="Especies seleccionadas" tabindex="0" class="scroll" style="flex: 1; min-height: 0; position: relative; overflow-y: auto">
+              <sc-for list="{{rows}}" as="item" hint-placeholder-count="3">
+                <div id="{{item.cardId}}" style="{{item.tRowStyle}}">
+                  <div class="trow" style="{{tGridStyle}}">
+                    <div title="{{item.full}}" style="display: flex; align-items: baseline; gap: 8px; min-width: 0; white-space: nowrap">
+                      <span style="flex-shrink: 0; padding: 0 8px; border-radius: 8px; background: #EEF2F6; font-size: 11px; font-weight: 700; line-height: 20px; color: #475467">{{item.tipo}}</span>
+                      <span style="flex-shrink: 0; font-size: 14px; font-weight: 800; color: #1F4E9A">{{item.ticker}}</span>
+                      <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: #344054">{{item.desc}}</span>
+                    </div>
+                    <sc-if value="{{isEmisora}}" hint-placeholder-val="{{ true }}">
+                      <span class="tdisp" style="text-align: right; font-size: 14px; color: #475467">{{item.availLabel}}</span>
+                    </sc-if>
+                    <input id="{{item.inputId}}" type="text" inputMode="numeric" aria-label="{{item.inputLabel}}" placeholder="0" value="{{item.value}}" onChange="{{item.onChange}}" onBlur="{{item.endEdit}}" onKeyDown="{{item.endEditKey}}" style="{{item.inputStyle}}">
+                    <button class="clear-btn" aria-label="{{item.removeLabel}}" title="Quitar especie" onClick="{{item.remove}}" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; color: #475467">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5V3h3v1.5M4 4.5l.6 9h6.8l.6-9M6.75 7v4.5M9.25 7v4.5"></path></svg>
+                    </button>
+                  </div>
+                  <sc-if value="{{item.error}}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size: 12px; font-weight: 600; color: #B42318">Superás los {{item.availLabel}} nominales disponibles</span>
+                  </sc-if>
+                  <sc-if value="{{item.emptyErr}}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size: 12px; font-weight: 600; color: #B42318">Ingresá una cantidad</span>
+                  </sc-if>
+                </div>
+              </sc-for>
+              <sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
+                <div style="height: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 24px; border-top: 1px solid #E4E7EC; text-align: center; font-size: 14px; color: #667085">Las especies que elijas en el desplegable van a aparecer acá</div>
+              </sc-if>
+            </div>
+          </div>
+
+      </section>
+    </div>
+  </div>
+
+  <footer class="p-foot" style="flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; padding: 16px 32px 24px; background: #FFFFFF; border-top: 1px solid #E4E7EC">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; box-sizing: border-box; padding: 0 24px; background: #F2F4F7; border-radius: 8px">
+      <span style="font-size: 16px; font-weight: 700; color: #475467">{{totalTitle}}</span>
+      <span style="font-size: 18px; font-weight: 800; color: #1F3A6E; white-space: nowrap">{{totalLabel}} <span style="font-size: 14px; font-weight: 600; color: #475467">nominales</span></span>
+    </div>
+    <div class="cta-row" style="display: flex; justify-content: flex-end; gap: 16px">
+      <button onClick="{{onContinue}}" style="{{ctaStyle}}">Continuar</button>
+    </div>
+  </footer>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PRESET = { agente: '827-Bafomet S.A.', comitente: '45821', open: true, query: 'GD' };
+const INIT = (c) => {
+  const fmt = (n) => n.toLocaleString('es-AR');
+  const ok = c._especies.filter((e) => !e.blocked);
+  const by = (t) => ok.find((e) => e.ticker === t);
+  const list = ['GGAL', 'YPFD'];
+  const v = {};
+  list.forEach((t) => { v[t] = fmt(by(t).avail); });
+  
+  c.setState(Object.assign({ vals: { emisora: v, receptora: {} }, order: { emisora: list, receptora: [] } }, typeof EXTRA === 'object' ? EXTRA : {}));
+};
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { agente: '', agenteOpen: false, loadingSp: false, agentReset: false, tab: 'datos', query: '', open: false, tipo: 'emisora', pais: 'Argentina', paisOpen: false,
+      vals: { emisora: {}, receptora: {} }, order: { emisora: [], receptora: [] },
+      comitente: '', tried: false, sp: { emisora: 'ready', receptora: 'ready' }, failFirst: false, holdLoading: false };
+    Object.assign(this.state, PRESET);
+  }
+  loadSpecies() {
+    const m = this.state.tipo;
+    this.setState({ sp: Object.assign({}, this.state.sp, { [m]: 'loading' }) });
+    if (this.state.holdLoading) return;
+    clearTimeout(this._ld);
+    this._ld = setTimeout(() => {
+      const fail = this.state.failFirst;
+      this.setState({ sp: Object.assign({}, this.state.sp, { [m]: fail ? 'error' : 'ready' }), failFirst: false });
+    }, 1400);
+  }
+  componentDidMount() {
+    this._outside = (ev) => {
+      if (!this.state.open) return;
+      if (!ev.target.isConnected) return;
+      const root = document.getElementById('especie-select');
+      if (root && !root.contains(ev.target)) this.setState({ open: false });
+    };
+    document.addEventListener('mousedown', this._outside);
+    if (INIT) INIT(this);
+  }
+  componentWillUnmount() { clearTimeout(this._flash); clearTimeout(this._undo); clearTimeout(this._ld); document.removeEventListener('mousedown', this._outside); }
+  renderVals() {
+    if (!this._especies) {
+      const list = [];
+      const fam = { 'Acciones': 'Renta variable', 'CEDEARs': 'Renta variable', 'ETFs': 'Renta variable', 'Bonos': 'Renta fija', 'Letras': 'Renta fija', 'ONs': 'Renta fija', 'Cheques': 'PyME y otros', 'Pagarés': 'PyME y otros' };
+      const add = (ticker, desc, inst, blocked) => list.push({ ticker, desc, inst, family: fam[inst], blocked: blocked || '', avail: ((list.length * 7919) % 9000) + 50 });
+      // Bonos soberanos
+      [['AO27', 'BONO TESORO NACIONAL 6% 29/10/27 USD'], ['BPOB7', 'BOPREAL S. 1 B VTO31/10/27 U$S CG'], ['BPOC7', 'BOPREAL S. 1 C VTO31/10/27 U$S CG'], ['BPOD7', 'BOPREAL S. 1 D VTO31/10/27 U$S CG'],
+       ['GD29', 'BONO REP. ARGENTINA USD STEP UP 2029'], ['GD30', 'BONO REP. ARGENTINA USD STEP UP 2030'], ['GD35', 'BONO REP. ARGENTINA USD STEP UP 2035'], ['GD38', 'BONO REP. ARGENTINA USD STEP UP 2038'],
+       ['GD41', 'BONO REP. ARGENTINA USD STEP UP 2041'], ['GD46', 'BONO REP. ARGENTINA USD STEP UP 2046'], ['AL29', 'BONO REP. ARGENTINA USD 1% 2029 L.A.'], ['AL30', 'BONO REP. ARGENTINA USD STEP UP 2030 L.A.'],
+       ['AL35', 'BONO REP. ARGENTINA USD STEP UP 2035 L.A.'], ['AE38', 'BONO REP. ARGENTINA USD STEP UP 2038 L.A.'], ['AL41', 'BONO REP. ARGENTINA USD STEP UP 2041 L.A.'], ['TX26', 'BONCER 2% 09/11/26 $ CG'],
+       ['TX28', 'BONCER 2,25% 09/11/28 $ CG'], ['TO26', 'BONTE 15,5% 17/10/26 $ CG'], ['DICP', 'DISCOUNT $ 5,83% 2033'], ['PARP', 'PAR $ 1,77% 2038']
+      ].forEach((b) => { add(b[0], b[1], 'Bonos'); if (/^(AO27|GD|AL|AE)/.test(b[0])) { add(b[0] + 'C', b[1], 'Bonos'); add(b[0] + 'D', b[1], 'Bonos'); } });
+      // Bonos provinciales
+      [['BA37D', 'PCIA. BUENOS AIRES 2037 U$S'], ['CO26', 'PCIA. CORDOBA 2026 U$S'], ['CO32', 'PCIA. CORDOBA 2032 U$S'], ['PMM29', 'PCIA. MENDOZA 2029 U$S'], ['ER28D', 'PCIA. ENTRE RIOS 2028 U$S'],
+       ['NDT25', 'PCIA. NEUQUEN 2025 U$S'], ['SFD34', 'PCIA. SANTA FE 2034 U$S'], ['CH24D', 'PCIA. CHUBUT 2026 U$S'], ['TUCS1', 'PCIA. TUCUMAN 2026 U$S'], ['MZ26', 'PCIA. MENDOZA 2026 $']
+      ].forEach((b) => add(b[0], b[1], 'Bonos'));
+      // Letras
+      ['E6', 'F6', 'M6', 'A6', 'Y6', 'J6', 'L6', 'G6', 'S6', 'O6'].forEach((m, i) => {
+        const mes = String(i + 1).padStart(2, '0');
+        add('S16' + m, 'LETRA CAPITALIZABLE TESORO $ VTO 16/' + mes + '/26', 'Letras');
+        add('S30' + m, 'LETRA CAPITALIZABLE TESORO $ VTO 30/' + mes + '/26', 'Letras');
+      });
+      // Obligaciones negociables
+      [['YM', 'YPF S.A.'], ['MG', 'PAMPA ENERGIA S.A.'], ['TS', 'TRANSPORTADORA GAS DEL SUR'], ['TL', 'TELECOM ARGENTINA S.A.'], ['VS', 'VISTA ENERGY ARGENTINA'],
+       ['PN', 'PAN AMERICAN ENERGY'], ['GN', 'GENNEIA S.A.'], ['RC', 'ARCOR S.A.I.C.']
+      ].forEach((o, i) => { ['A', 'B', 'C', 'D', 'E'].forEach((c, j) => add(o[0] + 'C' + (i + 2) + c + 'O', 'ON ' + o[1] + ' CLASE ' + (10 + j * 3 + i) + ' U$S VTO ' + (2026 + j) , 'ONs')); });
+      // Acciones
+      [['GGAL', 'GRUPO FINANCIERO GALICIA'], ['YPFD', 'YPF S.A.'], ['PAMP', 'PAMPA ENERGIA S.A.'], ['BMA', 'BANCO MACRO S.A.'], ['TXAR', 'TERNIUM ARGENTINA S.A.'], ['ALUA', 'ALUAR ALUMINIO ARGENTINO'],
+       ['CEPU', 'CENTRAL PUERTO S.A.'], ['TGSU2', 'TRANSPORTADORA GAS DEL SUR'], ['LOMA', 'LOMA NEGRA S.A.'], ['BBAR', 'BBVA ARGENTINA S.A.'], ['SUPV', 'GRUPO SUPERVIELLE'], ['CRES', 'CRESUD S.A.'],
+       ['EDN', 'EDENOR S.A.'], ['TECO2', 'TELECOM ARGENTINA S.A.'], ['TRAN', 'TRANSENER S.A.'], ['COME', 'SOC. COMERCIAL DEL PLATA'], ['VALO', 'GRUPO FINANCIERO VALORES'], ['BYMA', 'BOLSAS Y MERCADOS ARG.'],
+       ['MIRG', 'MIRGOR S.A.'], ['IRSA', 'IRSA INVERSIONES Y REP.'], ['HARG', 'HOLCIM ARGENTINA'], ['CVH', 'CABLEVISION HOLDING'], ['AGRO', 'AGROMETAL S.A.'], ['AUSO', 'AUTOPISTAS DEL SOL'],
+       ['BHIP', 'BANCO HIPOTECARIO'], ['BOLT', 'BOLDT S.A.'], ['BPAT', 'BANCO PATAGONIA'], ['CAPX', 'CAPEX S.A.'], ['CARC', 'CARBOCLOR S.A.'], ['CELU', 'CELULOSA ARGENTINA'],
+       ['CGPA2', 'CAMUZZI GAS PAMPEANA'], ['CTIO', 'CONSULTATIO S.A.'], ['DGCU2', 'DISTRIBUIDORA GAS CUYANA'], ['FERR', 'FERRUM S.A.'], ['GBAN', 'GAS NATURAL BAN'], ['INVJ', 'INVERSORA JURAMENTO'],
+       ['LEDE', 'LEDESMA S.A.'], ['METR', 'METROGAS S.A.'], ['MOLA', 'MOLINOS AGRO S.A.'], ['MOLI', 'MOLINOS RIO DE LA PLATA']
+      ].forEach((a) => add(a[0], a[1], 'Acciones'));
+      // CEDEARs
+      [['AAPL', 'APPLE INC.'], ['MSFT', 'MICROSOFT CORP.'], ['GOOGL', 'ALPHABET INC.'], ['AMZN', 'AMAZON.COM INC.'], ['META', 'META PLATFORMS INC.'], ['NVDA', 'NVIDIA CORP.'], ['TSLA', 'TESLA INC.'],
+       ['KO', 'THE COCA-COLA COMPANY'], ['PEP', 'PEPSICO INC.'], ['MCD', 'MCDONALDS CORP.'], ['WMT', 'WALMART INC.'], ['DIS', 'THE WALT DISNEY CO.'], ['NFLX', 'NETFLIX INC.'], ['INTC', 'INTEL CORP.'],
+       ['AMD', 'ADVANCED MICRO DEVICES'], ['BABA', 'ALIBABA GROUP'], ['JPM', 'JPMORGAN CHASE & CO.'], ['BAC', 'BANK OF AMERICA'], ['V', 'VISA INC.'], ['MA', 'MASTERCARD INC.'], ['PFE', 'PFIZER INC.'],
+       ['JNJ', 'JOHNSON & JOHNSON'], ['XOM', 'EXXON MOBIL CORP.'], ['CVX', 'CHEVRON CORP.'], ['BA', 'THE BOEING COMPANY'], ['NKE', 'NIKE INC.'], ['SPY', 'SPDR S&P 500 ETF TRUST'], ['QQQ', 'INVESCO QQQ TRUST'],
+       ['DIA', 'SPDR DOW JONES ETF'], ['EWZ', 'ISHARES MSCI BRAZIL ETF'], ['MELI', 'MERCADOLIBRE INC.'], ['GLOB', 'GLOBANT S.A.'], ['VIST', 'VISTA ENERGY ADR'], ['PBR', 'PETROBRAS ADR'], ['C', 'CITIGROUP INC.'], ['GS', 'GOLDMAN SACHS GROUP']
+      ].forEach((c) => add(c[0], 'CEDEAR ' + c[1], /^(SPY|QQQ|DIA|EWZ)$/.test(c[0]) ? 'ETFs' : 'CEDEARs'));
+      // Cheques de pago diferido y pagarés bursátiles
+      [['CPD1A', 'CHEQUE PAGO DIFERIDO AVALADO VTO 15/01/27', ''], ['CPD2B', 'CHEQUE PAGO DIFERIDO AVALADO VTO 28/02/27', ''], ['CPD3C', 'CHEQUE PAGO DIFERIDO DIRECTO VTO 31/03/27', 'Endoso restringido'],
+       ['CPD4D', 'CHEQUE PAGO DIFERIDO AVALADO VTO 30/04/27', ''], ['CPD5E', 'CHEQUE PAGO DIFERIDO DIRECTO VTO 31/05/27', 'Endoso restringido'], ['CPD6F', 'CHEQUE PAGO DIFERIDO AVALADO VTO 30/06/27', '']
+      ].forEach((c) => add(c[0], c[1], 'Cheques', c[2]));
+      [['PGB1A', 'PAGARE BURSATIL U$S VTO 10/03/27', ''], ['PGB2B', 'PAGARE BURSATIL U$S VTO 12/06/27', 'Titularidad no transferible'], ['PGB3C', 'PAGARE BURSATIL $ VTO 20/09/27', ''], ['PGB4D', 'PAGARE BURSATIL U$S VTO 15/12/27', '']
+      ].forEach((c) => add(c[0], c[1], 'Pagarés', c[2]));
+      this._especies = list.slice(0, 200);
+    }
+    const especies = this._especies;
+    const mode = this.state.tipo;
+    const isEm = mode === 'emisora';
+    const fmt = (n) => n.toLocaleString('es-AR');
+    const num = (v) => parseInt(String(v || '').replace(/\./g, ''), 10) || 0;
+    const put = (obj, k, v) => Object.assign({}, obj, { [k]: v });
+    const values = this.state.vals[mode];
+    const order = this.state.order[mode];
+    const isSel = (t) => order.indexOf(t) !== -1;
+    const byTicker = (t) => especies.find((e) => e.ticker === t);
+    const addMany = (list, bulk) => {
+      const v = Object.assign({}, this.state.vals[mode]);
+      const o = this.state.order[mode].slice();
+      const added = [];
+      list.filter((e) => !e.blocked).forEach((e) => { if (o.indexOf(e.ticker) === -1) { o.push(e.ticker); added.push(e.ticker); v[e.ticker] = isEm ? fmt(e.avail) : ''; } });
+      this.setState({ vals: put(this.state.vals, mode, v), order: put(this.state.order, mode, o), lastBulk: bulk ? added : null });
+      setTimeout(() => { const l = document.getElementById('lista-seleccionadas'); if (l) l.scrollTo({ top: 0, behavior: 'smooth' }); }, 0);
+    };
+    const removeMany = (tickers) => {
+      const v = Object.assign({}, this.state.vals[mode]);
+      tickers.forEach((t) => { delete v[t]; });
+      this.setState({ vals: put(this.state.vals, mode, v), order: put(this.state.order, mode, this.state.order[mode].filter((t) => tickers.indexOf(t) === -1)), lastBulk: null });
+    };
+    const lastBulk = (this.state.lastBulk || []).filter((t) => order.indexOf(t) !== -1);
+
+    // search + highlight
+    const q = this.state.query.trim().toUpperCase();
+    const split = (str) => {
+      const i = q ? str.toUpperCase().indexOf(q) : -1;
+      return i < 0 ? [str, '', ''] : [str.slice(0, i), str.slice(i, i + q.length), str.slice(i + q.length)];
+    };
+    const inst = this.state.inst || '';
+    const pool = inst ? especies.filter((e) => e.family === inst) : especies;
+    const found = q ? pool.filter((e) => e.ticker.includes(q) || e.desc.toUpperCase().includes(q))
+      .sort((a, b) => (b.ticker.startsWith(q) ? 1 : 0) - (a.ticker.startsWith(q) ? 1 : 0)) : pool.slice();
+    const filtered = !!q || !!inst;
+    const types = {};
+    especies.forEach((e) => { types[e.family] = (types[e.family] || 0) + 1; });
+    const chipDefs = [['', 'Todas', especies.length]].concat(['Renta variable', 'Renta fija', 'PyME y otros'].filter((f) => types[f]).map((f) => [f, f, types[f]]));
+    const chips = chipDefs.map((c) => {
+      const on = inst === c[0];
+      return {
+        label: c[1] + ' (' + c[2] + ')',
+        pressed: on ? 'true' : 'false',
+        pick: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); this.setState({ inst: c[0] }); },
+        style: 'height:32px;padding:0 16px;border-radius:16px;font-size:13px;font-weight:700;white-space:nowrap;' + (on ? 'border:1px solid #1F4E9A;background:#1F4E9A;color:#FFFFFF' : 'border:1px solid #D0D5DD;background:#FFFFFF;color:#344054')
+      };
+    });
+    const pending = found.filter((e) => !isSel(e.ticker) && !e.blocked);
+    const onlySel = !!this.state.onlySel;
+    const listItems = onlySel ? found.filter((e) => isSel(e.ticker)) : found;
+    const listPending = listItems.filter((e) => !isSel(e.ticker));
+    const headChecked = listItems.length > 0 && listPending.length === 0;
+    const headPartial = !headChecked && listItems.length > listPending.length;
+    const cbox = (on) => 'width:20px;height:20px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:4px;' + (on ? 'background:#1F4E9A;border:0' : 'background:#FFFFFF;border:1.5px solid #98A2B3');
+    const tableRows = listItems.map((e) => {
+      const sel = isSel(e.ticker);
+      const raw = sel ? (values[e.ticker] || '') : '';
+      const n = num(raw);
+      const error = isEm && sel && n > e.avail;
+      const emptyErr = isEm && sel && n === 0;
+      const t = split(e.ticker); const d = split(e.desc);
+      return {
+        isGroup: false, isRow: true, inst: e.inst,
+        tPre: t[0], tHit: t[1], tPost: t[2], dPre: d[0], dHit: d[1], dPost: d[2],
+        full: e.ticker + ' | ' + e.desc,
+        sel, selAria: sel ? 'true' : 'false', boxStyle: cbox(sel),
+        checkLabel: 'Seleccionar ' + e.ticker,
+        toggle: () => { if (isSel(e.ticker)) removeMany([e.ticker]); else addMany([e]); },
+        disp: isEm ? 'Disp. ' + fmt(e.avail) : '', availLabel: fmt(e.avail),
+        value: raw, error, emptyErr,
+        inputLabel: (isEm ? 'Nominales a transferir de ' : 'Nominales a recibir de ') + e.ticker,
+        onChange: (ev) => {
+          const dg = ev.target.value.replace(/[^0-9]/g, '');
+          const v = dg ? fmt(parseInt(dg, 10)) : '';
+          const o = this.state.order[mode].slice();
+          if (o.indexOf(e.ticker) === -1 && v) o.push(e.ticker);
+          this.setState({ vals: put(this.state.vals, mode, put(this.state.vals[mode], e.ticker, v)), order: put(this.state.order, mode, o) });
+        },
+        rowStyle: 'display:flex;flex-direction:column;gap:4px;padding:4px 16px;border-top:1px solid #E4E7EC;background:' + (error || emptyErr ? '#FEF3F2' : (sel ? '#F2F7FD' : '#FFFFFF')),
+        inputStyle: 'height:40px;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid ' + (error || emptyErr ? '#B42318' : (sel ? '#98A2B3' : '#E4E7EC')) + ';background:transparent;font-family:inherit;font-size:16px;font-weight:600;color:#344054;padding:0 8px;text-align:right'
+      };
+    });
+    const results = found.map((e) => {
+      const sel = isSel(e.ticker);
+      const t = split(e.ticker); const d = split(e.desc);
+      return {
+        tPre: t[0], tHit: t[1], tPost: t[2], dPre: d[0], dHit: d[1], dPost: d[2],
+        sel, selAria: sel ? 'true' : 'false',
+        tipo: e.inst,
+        blockedTitle: e.blocked ? 'No transferible: ' + e.blocked : '',
+        meta: e.blocked ? e.blocked : (sel ? 'Agregada · Editar' : (isEm ? 'Disp. ' + fmt(e.avail) : '')),
+        metaColor: e.blocked ? '#98A2B3' : (sel ? '#1F4E9A' : '#667085'),
+        style: 'width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;padding:4px 8px;border:0;border-radius:8px;font-family:inherit;' + (e.blocked ? 'background:transparent;opacity:.55;cursor:not-allowed' : (sel ? 'background:#F2F7FD' : 'background:transparent')),
+        pick: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); if (e.blocked) return; if (isSel(e.ticker)) goTo(e.ticker); else addMany([e]); }
+      };
+    });
+    const goTo = (t) => {
+      this.setState({ open: false, flash: t });
+      clearTimeout(this._flash);
+      setTimeout(() => {
+        const list = document.getElementById('lista-seleccionadas');
+        const card = document.getElementById('card-' + t);
+        const el = document.getElementById('qty-' + t);
+        if (list && card) {
+          list.scrollTo({ top: card.offsetTop, behavior: 'smooth' });
+          const r = list.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > window.innerHeight) list.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+        if (el) { el.focus({ preventScroll: true }); el.select(); }
+      }, 0);
+    };
+    const showDrop = !!this.state.open;
+
+    // selected list
+    let total = 0; let invalid = 0; let empties = 0;
+    const rows = order.slice().reverse().map(byTicker).filter(Boolean).map((e) => {
+      const raw = values[e.ticker] || '';
+      const n = num(raw);
+      const error = isEm && n > e.avail;
+      const emptyErr = isEm && n === 0;
+      if (error) invalid++; else if (n > 0) total += n; else empties++;
+      return {
+        ticker: e.ticker, desc: e.desc, full: e.ticker + ' | ' + e.desc, tipo: e.inst,
+        availLabel: fmt(e.avail), value: raw, error, emptyErr,
+        inputLabel: (isEm ? 'Nominales a transferir de ' : 'Nominales a recibir de ') + e.ticker,
+        removeLabel: 'Quitar ' + e.ticker,
+        inputId: 'qty-' + e.ticker,
+        endEdit: () => { if (this.state.flash === e.ticker) this.setState({ flash: null }); },
+        endEditKey: (ev) => { if (ev.key === 'Enter') ev.target.blur(); },
+        cardId: 'card-' + e.ticker,
+        tRowStyle: 'display:flex;flex-direction:column;gap:4px;padding:8px 16px;border-top:1px solid #E4E7EC;transition:background .3s;background:' + (error || emptyErr ? '#FEF3F2' : (this.state.flash === e.ticker ? '#EAF1FB' : '#FFFFFF')),
+        rowStyle: 'display:flex;flex-direction:column;gap:4px;flex-shrink:0;padding:8px 16px;border-radius:8px;transition:box-shadow .3s,border-color .3s;border:1px solid ' + (error || emptyErr ? '#B42318;background:#FEF3F2' : (this.state.flash === e.ticker ? '#1F4E9A;background:#EAF1FB;box-shadow:0 0 0 3px rgba(31,78,154,.2)' : '#C7D7EE;background:#F2F7FD')),
+        inputStyle: 'height:40px;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid ' + (error || emptyErr ? '#B42318' : '#98A2B3') + ';background:transparent;font-family:inherit;font-size:16px;font-weight:600;color:#344054;padding:0 8px;text-align:right',
+        onChange: (ev) => { const d = ev.target.value.replace(/[^0-9]/g, ''); this.setState({ vals: put(this.state.vals, mode, put(this.state.vals[mode], e.ticker, d ? fmt(parseInt(d, 10)) : '')) }); },
+        remove: () => removeMany([e.ticker])
+      };
+    });
+    const selectableCount = especies.filter((e) => !e.blocked).length;
+    const allSel = order.length === selectableCount;
+    const cannot = order.length === 0 || invalid > 0 || empties > 0;
+
+    const tab = (on) => 'height:40px;border:0;border-radius:8px;font-size:14px;font-weight:700;' + (on ? 'background:#FFFFFF;color:#1F3F7A;box-shadow:0 1px 2px rgba(16,24,40,.12)' : 'background:transparent;color:#667085');
+    const countryNames = ['Argentina', 'Alemania', 'Bolivia', 'Brasil', 'Canadá', 'Chile', 'Colombia', 'España', 'Estados Unidos', 'Francia', 'Italia', 'México', 'Paraguay', 'Perú', 'Reino Unido', 'Suiza', 'Uruguay'];
+    const paisOpen = this.state.paisOpen;
+    const paises = countryNames.map((name) => {
+      const sel = name === this.state.pais;
+      return {
+        name, sel, selAttr: sel ? 'true' : 'false',
+        pick: () => this.setState({ pais: name, paisOpen: false }),
+        style: 'display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border:0;border-radius:8px;text-align:left;font-size:16px;' + (sel ? 'background:#EAF1FB;color:#1F3F7A;font-weight:700' : 'background:transparent;color:#344054;font-weight:400')
+      };
+    });
+
+    const spState = this.state.sp[mode] || 'idle';
+    const tried = !!this.state.tried;
+    const comErr = tried && !this.state.comitente;
+    const onDatos = this.state.tab === 'datos';
+    const tabStyle = (on) => 'position:relative;height:48px;padding:0;border:0;background:transparent;font-size:14px;font-weight:700;white-space:nowrap;color:' + (on ? '#3E8EDE' : '#344054');
+    const tabBar = (on) => 'position:absolute;left:0;right:0;bottom:-1px;height:4px;border-radius:2px;background:' + (on ? '#3E8EDE' : 'transparent');
+    return {
+      tabDatos: onDatos,
+      tabEspecies: !onDatos,
+      tabDatosAria: onDatos ? 'true' : 'false',
+      tabEspeciesAria: onDatos ? 'false' : 'true',
+      tabDatosStyle: tabStyle(onDatos),
+      tabEspeciesStyle: tabStyle(!onDatos),
+      tabDatosBar: tabBar(onDatos),
+      tabEspeciesBar: tabBar(!onDatos),
+      tabEspeciesLabel: order.length ? 'Especies (' + order.length + ')' : 'Especies',
+      goDatos: () => this.setState({ tab: 'datos', open: false }),
+      goEspecies: () => this.setState({ tab: 'especies', paisOpen: false, open: this.state.order[this.state.tipo].length === 0 }),
+      onContinue: () => {},
+      isEmisora: isEm,
+      entries: tableRows,
+      entriesGrouped: (() => {
+        const collapsed = this.state.collapsed || {};
+        const out = [];
+        chipDefs.filter((c) => c[0]).forEach((c) => {
+          const t = c[0];
+          const items = listItems.filter((e) => e.inst === t);
+          if (!items.length) return;
+          const nSel = items.filter((e) => isSel(e.ticker)).length;
+          const all = nSel === items.length; const part = nSel > 0 && !all;
+          const closed = !!collapsed[t];
+          out.push({
+            isGroup: true, isRow: false,
+            gLabel: t,
+            gCount: items.length + (items.length === 1 ? ' especie' : ' especies') + (nSel ? ' · ' + nSel + (nSel === 1 ? ' seleccionada' : ' seleccionadas') : ''),
+            gChecked: all, gPartial: part, gAria: all ? 'true' : (part ? 'mixed' : 'false'),
+            gBoxStyle: cbox(all || part),
+            gCheckLabel: all ? 'Quitar ' + t : 'Seleccionar ' + t,
+            gToggle: () => { if (all) removeMany(items.map((e) => e.ticker)); else addMany(items.filter((e) => !isSel(e.ticker)), true); },
+            gExpanded: closed ? 'false' : 'true',
+            gToggleLabel: (closed ? 'Mostrar ' : 'Ocultar ') + t,
+            gChevron: 'transition:transform .15s;transform:rotate(' + (closed ? '-90deg' : '0deg') + ')',
+            gCollapse: () => this.setState({ collapsed: Object.assign({}, this.state.collapsed || {}, { [t]: !closed }) })
+          });
+          if (!closed) tableRows.filter((r) => r.inst === t).forEach((r) => out.push(r));
+        });
+        return out;
+      })(),
+      tableRows,
+      noRows: tableRows.length === 0,
+      emptyText: onlySel && order.length === 0 ? 'Todavía no seleccionaste especies' : (q ? 'No encontramos especies con «' + this.state.query.trim() + '»' : 'No hay especies para este filtro'),
+      onlySelAria: onlySel ? 'true' : 'false',
+      toggleOnlySel: () => this.setState({ onlySel: !this.state.onlySel }),
+      trackStyle: 'width:36px;height:20px;box-sizing:border-box;padding:2px;border-radius:10px;display:flex;' + (onlySel ? 'background:#1F4E9A;justify-content:flex-end' : 'background:#D0D5DD;justify-content:flex-start'),
+      headChecked, headPartial,
+      headAria: headChecked ? 'true' : (headPartial ? 'mixed' : 'false'),
+      headBoxStyle: cbox(headChecked || headPartial),
+      headLabel: headChecked ? 'Quitar las ' + listItems.length : (filtered || onlySel ? 'Seleccionar las ' + listItems.length : 'Seleccionar todas'),
+      headText: (filtered || onlySel) ? (listItems.length === 1 ? '1 especie' : listItems.length + ' especies') : 'Seleccionar todas (' + especies.length + ')',
+      barCount: filtered || onlySel ? (listItems.length === 1 ? '1 especie encontrada' : listItems.length + ' especies encontradas') : (listItems.length === 1 ? '1 especie' : listItems.length + ' especies'),
+      hasRowsBar: listItems.length > 1,
+      barAction: headChecked ? (filtered || onlySel ? 'Quitar las ' + listItems.length : 'Quitar todas') : (filtered || onlySel ? 'Seleccionar las ' + listItems.length : 'Seleccionar todas'),
+      toggleHead: () => { if (headChecked) removeMany(listItems.map((e) => e.ticker)); else addMany(listPending, true); },
+      dispHead: isEm ? 'Disponible' : '',
+      emisoraSel: isEm ? 'true' : 'false',
+      receptoraSel: isEm ? 'false' : 'true',
+      emisoraStyle: tab(isEm),
+      receptoraStyle: tab(!isEm),
+      pickEmisora: () => this.setState({ tipo: 'emisora', query: '' }),
+      pickReceptora: () => this.setState({ tipo: 'receptora', query: '' }),
+      especiesTitle: isEm ? 'Especies' : 'Especies a recibir',
+      especiesHelp: isEm ? 'Buscá y agregá las especies a transferir. Se carga todo lo disponible y podés ajustar la cantidad.' : 'Buscá la especie e indicá cuántos nominales vas a recibir',
+      query: this.state.query,
+      hasQuery: this.state.query !== '',
+      onQuery: (ev) => this.setState({ query: ev.target.value }),
+      toggleDrop: () => this.setState({ open: !this.state.open }),
+      headStyle: 'display:grid;grid-template-columns:' + (isEm ? 'minmax(0,1fr) 112px 128px 32px' : 'minmax(0,1fr) 128px 32px') + ';gap:16px;padding:8px 16px;background:#F8FAFC;font-size:12px;font-weight:700;color:#475467',
+      tGridStyle: 'display:grid;grid-template-columns:' + (isEm ? 'minmax(0,1fr) 112px 128px 32px' : 'minmax(0,1fr) 128px 32px') + ';gap:16px;align-items:center;min-height:40px',
+      qtyHead: isEm ? 'A transferir' : 'A recibir',
+      triggerText: (order.length ? (order.length === 1 ? (byTicker(order[0]).ticker + ' | ' + byTicker(order[0]).desc) : order.length + ' de ' + selectableCount + ' especies seleccionadas') : 'Seleccionar especies'),
+      triggerTextStyle: 'min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;' + (order.length ? 'color:#1F3A6E;font-weight:700' : 'color:#344054'),
+      triggerStyle: 'width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;height:40px;padding:0;border:0;border-bottom:1px solid ' + (showDrop ? '#1F4E9A' : '#D0D5DD') + ';background:transparent;text-align:left',
+      chevronDropStyle: 'transition:transform .15s;transform:rotate(' + (showDrop ? '180deg' : '0deg') + ')',
+      onKeyDown: (ev) => {
+        if (ev.key === 'Escape') this.setState({ open: false });
+        if (ev.key === 'Enter' && pending.length) { ev.preventDefault(); addMany([pending[0]]); }
+      },
+      clearQuery: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); this.setState({ query: '', open: true }); setTimeout(() => { const i = document.querySelector('#especie-select input[aria-label="Buscar especie"]'); if (i) i.focus(); }, 0); },
+      showDrop,
+      dropAria: showDrop ? 'true' : 'false',
+      results,
+      noResults: found.length === 0,
+      chips,
+      resultsLabel: filtered ? (found.length === 1 ? '1 especie encontrada' : found.length + ' especies encontradas') : (found.length === 1 ? '1 especie' : found.length + ' especies'),
+      canAddResults: isEm && found.length > 1,
+      agenteLabel: isEm ? 'Agente de la contraparte' : 'Agente de origen',
+      comitenteLabel: isEm ? 'Comitente de la contraparte' : 'Comitente de origen',
+      addResultsLabel: pending.length ? (filtered ? 'Seleccionar las ' + found.length : 'Seleccionar todas') : (filtered ? 'Quitar las ' + found.length : 'Quitar todas'),
+      noResultsText: 'No encontramos especies con «' + this.state.query.trim() + '»',
+      addResults: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); if (pending.length) addMany(pending, true); else removeMany(found.map((e) => e.ticker)); },
+      hasBulk: lastBulk.length > 1,
+      bulkLabel: 'Se agregaron ' + lastBulk.length + ' especies',
+      undoBulk: () => removeMany(lastBulk),
+      rows,
+      hasSel: order.length > 0,
+      removeAllSel: () => removeMany(order.slice()),
+      noSel: order.length === 0,
+      selCount: order.length,
+      totalCount: selectableCount,
+      toggleAllLabel: allSel ? 'Quitar todas' : 'Seleccionar todas',
+      toggleAll: () => { if (allSel) removeMany(order.slice()); else addMany(especies); },
+      totalTitle: isEm ? 'Total a transferir' : 'Total a recibir',
+      totalLabel: fmt(total),
+      cannotContinue: cannot,
+      ctaStyle: 'height:40px;padding:0 16px;border:0;border-radius:8px;font-size:16px;font-weight:600;color:#FFFFFF;background:#1F3F7A',
+      pais: this.state.pais,
+      paisOpen,
+      agenteOpen: !!this.state.agenteOpen,
+      agenteOpenAttr: this.state.agenteOpen ? 'true' : 'false',
+      toggleAgente: () => this.setState({ agenteOpen: !this.state.agenteOpen, paisOpen: false }),
+      agenteText: this.state.agente || 'Seleccionar opción…',
+      agenteTextStyle: 'font-size:16px;' + (this.state.agente ? 'color:#1F3A6E;font-weight:700' : 'color:#344054'),
+      agenteTriggerStyle: 'display:flex;justify-content:space-between;align-items:center;height:40px;padding:0;border:0;border-bottom:1px solid ' + (this.state.agenteOpen ? '#1F4E9A' : (tried && !this.state.agente ? '#B42318' : '#D0D5DD')) + ';background:transparent;text-align:left',
+      agenteChevron: 'transition:transform .15s;transform:rotate(' + (this.state.agenteOpen ? '180deg' : '0deg') + ')',
+      agentes: ['827-Bafomet S.A.', '045-Inversora del Plata S.A.', '212-Mercado Sur Valores S.A.', '318-Austral Bursátil S.A.', '554-Patagonia Inversiones S.A.'].map((name) => {
+        const sel = name === this.state.agente;
+        return {
+          name, sel, selAttr: sel ? 'true' : 'false',
+          pick: () => {
+            if (sel) { this.setState({ agenteOpen: false }); return; }
+            this.setState({ agente: name, agenteOpen: false });
+          },
+          style: 'display:flex;justify-content:space-between;align-items:center;min-height:40px;padding:0 16px;border:0;border-radius:8px;text-align:left;font-size:16px;' + (sel ? 'background:#EAF1FB;color:#1F3F7A;font-weight:700' : 'background:transparent;color:#344054;font-weight:400')
+        };
+      }),
+      speciesLocked: false,
+      spLoading: spState === 'loading',
+      spError: spState === 'error',
+      spReady: spState === 'ready',
+      searchDisabled: spState !== 'ready',
+      skelRows: [60, 44, 72, 52, 66].map((w) => ({ descStyle: 'height:12px;flex:0 1 ' + w + '%;min-width:0' })),
+      retryLoad: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); this.loadSpecies(); },
+      agenteErr: tried && !this.state.agente,
+      comitente: this.state.comitente,
+      onComitente: (ev) => this.setState({ comitente: ev.target.value.replace(/[^0-9]/g, '') }),
+      comitenteErr: comErr,
+      comitenteInvalid: comErr ? 'true' : 'false',
+      comitenteStyle: 'height:40px;border:0;border-bottom:1px solid ' + (comErr ? '#B42318' : '#D0D5DD') + ';font-family:inherit;font-size:16px;color:#344054;padding:0;background:transparent',
+      especiesErr: tried && order.length === 0,
+      removeAllSel: () => {
+        const snap = { mode, order: this.state.order[mode].slice(), vals: Object.assign({}, this.state.vals[mode]) };
+        removeMany(snap.order);
+        this.setState({ undo: snap });
+        clearTimeout(this._undo);
+        this._undo = setTimeout(() => this.setState({ undo: null }), 6000);
+      },
+      hasUndo: !!(this.state.undo && this.state.undo.mode === mode && order.length === 0),
+      undoLabel: this.state.undo ? (this.state.undo.order.length === 1 ? 'Se quitó 1 especie' : 'Se quitaron ' + this.state.undo.order.length + ' especies') : '',
+      doUndo: () => {
+        const u = this.state.undo; if (!u) return;
+        clearTimeout(this._undo);
+        this.setState({ vals: put(this.state.vals, u.mode, u.vals), order: put(this.state.order, u.mode, u.order), undo: null });
+      },
+      noAdjunto: !this.state.adjunto,
+      hasAdjunto: !!this.state.adjunto,
+      adjuntoName: this.state.adjunto ? this.state.adjunto.name : '',
+      adjuntoMeta: this.state.adjunto ? (this.state.adjunto.name.split('.').pop().toUpperCase() + ' · ' + this.state.adjunto.size) : '',
+      onFile: (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const kb = f.size / 1024;
+        this.setState({ adjunto: { name: f.name, size: kb >= 1024 ? (kb / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(kb)) + ' KB' } });
+      },
+      removeAdjunto: () => this.setState({ adjunto: null }),
+      onContinue: () => this.setState({ tried: true, open: false, agenteOpen: false, paisOpen: false }),
+      agentReset: !!this.state.agentReset,
+      triggerDisabled: false || false,
+      toggleDrop: () => {
+        const opening = !this.state.open;
+        this.setState({ open: opening, agenteOpen: false, paisOpen: false });
+        if (opening && (spState === 'idle' || spState === 'error')) this.loadSpecies();
+      },
+      triggerText: order.length ? (order.length === 1 ? (byTicker(order[0]).ticker + ' | ' + byTicker(order[0]).desc) : (isEm ? order.length + ' de ' + selectableCount + ' especies seleccionadas' : order.length + ' especies seleccionadas')) : 'Seleccionar especies',
+      triggerTextStyle: 'min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;' + (false || false ? 'color:#98A2B3' : (order.length ? 'color:#1F3A6E;font-weight:700' : 'color:#344054')),
+      triggerStyle: 'width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;height:40px;padding:0;border:0;border-bottom:1px solid ' + (showDrop ? '#1F4E9A' : (tried && order.length === 0 ? '#B42318' : '#D0D5DD')) + ';background:transparent;text-align:left;' + (false || false ? 'cursor:not-allowed;opacity:.7' : ''),
+      paisOpenAttr: paisOpen ? 'true' : 'false',
+      paises,
+      togglePais: () => this.setState({ paisOpen: !this.state.paisOpen, agenteOpen: false }),
+      paisTriggerStyle: 'display:flex;justify-content:space-between;align-items:center;height:40px;padding:0;border:0;border-bottom:1px solid ' + (paisOpen ? '#1F4E9A' : '#D0D5DD') + ';background:transparent;font-size:16px;color:#344054;text-align:left',
+      chevronStyle: 'transition:transform .15s;transform:rotate(' + (paisOpen ? '180deg' : '0deg') + ')'
+    };
+  }
+}
+</script>
+</body>
+</html>

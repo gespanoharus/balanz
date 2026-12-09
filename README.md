@@ -26,6 +26,7 @@ Cada pantalla también se puede abrir sola (por ejemplo `emisora.html`).
 | `faltan-datos.html` | Errores de datos obligatorios al tocar Continuar |
 | `detalle*.html` (incluye `detalle-con-adjunto.html`) | Detalle de la operación (muchas, una y dos especies) |
 | `paso-01.html` … `paso-12.html` | Cada paso del recorrido, con su estado precargado |
+| `tablet-*.html` / `mobile-*.html` | Versiones tablet (768 × 1024) y mobile (390 × 844) |
 | `dc-lite.js` | Runtime mínimo que dibuja cada pantalla (sin dependencias) |
 
 ## Notas para desarrollo
