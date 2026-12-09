@@ -20,10 +20,11 @@ Cada pantalla también se puede abrir sola (por ejemplo `emisora.html`).
 |---|---|
 | `index.html` | Página con todas las pantallas y las notas del paso a paso |
 | `emisora.html` | Prototipo principal (Emisora por defecto; tiene el cambio a Receptora) |
+| `emisora-con-adjunto.html` / `receptora-con-adjunto.html` | Panel con un archivo adjunto cargado |
 | `receptora.html` | Mismo panel en Receptora |
 | `error-carga.html` | Error si no llega la lista de especies, con Reintentar |
 | `faltan-datos.html` | Errores de datos obligatorios al tocar Continuar |
-| `detalle*.html` | Detalle de la operación (muchas, una y dos especies) |
+| `detalle*.html` (incluye `detalle-con-adjunto.html`) | Detalle de la operación (muchas, una y dos especies) |
 | `paso-01.html` … `paso-12.html` | Cada paso del recorrido, con su estado precargado |
 | `dc-lite.js` | Runtime mínimo que dibuja cada pantalla (sin dependencias) |
 

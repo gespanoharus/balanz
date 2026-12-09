@@ -111,11 +111,27 @@ a{color:#1F4E9A}a:hover{color:#163A73}
         </label>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 14px; font-weight: 700; color: #475467">Adjuntos (opcional)</span>
+          <sc-if value="{{noAdjunto}}" hint-placeholder-val="{{ true }}">
           <label style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 64px; box-sizing: border-box; padding: 0 16px; border: 1px dashed #667085; border-radius: 8px; cursor: pointer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#344054" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18H6a4 4 0 0 1-.6-7.96A6 6 0 0 1 17 8.5a4.5 4.5 0 0 1 1 8.9V17.5"></path><path d="M12 20v-8M9 15l3-3 3 3"></path></svg>
             <span style="font-size: 14px; font-weight: 700; color: #344054; white-space: nowrap">Arrastrá un archivo o hacé click para subirlo</span>
-            <input type="file" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden">
+            <input type="file" aria-label="Adjuntar archivo" onChange="{{onFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden">
           </label>
+          </sc-if>
+          <sc-if value="{{hasAdjunto}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; align-items: center; gap: 16px; height: 64px; box-sizing: border-box; padding: 0 16px 0 12px; border: 1px solid #D0D5DD; border-radius: 8px; background: #F8FAFC">
+              <span style="flex-shrink: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #EAF1FB; color: #1F4E9A">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>
+              </span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span title="{{adjuntoName}}" style="font-size: 14px; font-weight: 700; color: #1F3A6E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{adjuntoName}}</span>
+                <span style="font-size: 12px; color: #667085">{{adjuntoMeta}}</span>
+              </span>
+              <button class="clear-btn" aria-label="Quitar adjunto" title="Quitar adjunto" onClick="{{removeAdjunto}}" style="flex-shrink: 0; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid #D0D5DD; border-radius: 8px; background: #FFFFFF; color: #475467">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M6.5 4.5V3h3v1.5M4 4.5l.6 9h6.8l.6-9M6.75 7v4.5M9.25 7v4.5"></path></svg>
+              </button>
+            </div>
+          </sc-if>
         </div>
       </section>
 
@@ -679,6 +695,17 @@ class Component extends DCLogic {
         clearTimeout(this._undo);
         this.setState({ vals: put(this.state.vals, u.mode, u.vals), order: put(this.state.order, u.mode, u.order), undo: null });
       },
+      noAdjunto: !this.state.adjunto,
+      hasAdjunto: !!this.state.adjunto,
+      adjuntoName: this.state.adjunto ? this.state.adjunto.name : '',
+      adjuntoMeta: this.state.adjunto ? (this.state.adjunto.name.split('.').pop().toUpperCase() + ' · ' + this.state.adjunto.size) : '',
+      onFile: (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const kb = f.size / 1024;
+        this.setState({ adjunto: { name: f.name, size: kb >= 1024 ? (kb / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(kb)) + ' KB' } });
+      },
+      removeAdjunto: () => this.setState({ adjunto: null }),
       onContinue: () => this.setState({ tried: true, open: false, agenteOpen: false, paisOpen: false }),
       agentReset: !!this.state.agentReset,
       triggerDisabled: false || false,
