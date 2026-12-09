@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transferencia de Títulos · Propuesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F2F4F7;font-family:'Nunito',system-ui,sans-serif;color:#344054}
+header{padding:40px 48px 24px}
+h1{margin:0 0 8px;font-size:32px;font-weight:800;color:#1F3A6E}
+header p{margin:0;max-width:720px;font-size:16px;line-height:24px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+nav a{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:8px;background:#FFFFFF;border:1px solid #D0D5DD;color:#1F3F7A;font-weight:700;text-decoration:none}
+nav a:hover{border-color:#1F3F7A}
+section{padding:24px 0 48px}
+h2{margin:0 48px 8px;font-size:24px;font-weight:800;color:#1F3A6E}
+section>p{margin:0 48px 24px;max-width:720px;line-height:24px}
+.row{display:flex;gap:40px;overflow-x:auto;padding:0 48px 24px;align-items:flex-start}
+figure{flex-shrink:0;margin:0;display:flex;flex-direction:column;gap:16px}
+figcaption a{font-size:16px;font-weight:700;color:#1F3A6E;text-decoration:none}
+figcaption a:hover{text-decoration:underline}
+iframe{display:block;border:0;border-radius:16px 0 0 16px;background:#FFFFFF;box-shadow:0 8px 24px rgba(16,24,40,.12)}
+.note{padding:16px 24px;border-radius:8px;background:#EAF1FB;font-size:16px;line-height:24px;color:#1F3A6E}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Transferencia de Títulos · Propuesta</h1>
+  <p>Panel para transferir varios títulos a la vez: buscar, seleccionar (una, un grupo o todas), editar cantidades y quitar especies. Desktop, 992 × 908 px. Cada pantalla es interactiva; el título abre la pantalla sola en otra pestaña.</p>
+  <nav>
+    <a href="#prototipo">Prototipo y estados</a>
+    <a href="#detalle">Detalle de la operación</a>
+    <a href="#pasos">Paso a paso</a>
+  </nav>
+</header>
+<section id="prototipo">
+  <h2>Prototipo y estados</h2>
+  <p>Emisora viene por defecto. Receptora cambia las etiquetas a «de origen», no muestra disponible y las cantidades se completan a mano.</p>
+  <div class="row">
+<figure style="width:992px">
+  <figcaption><a href="emisora.html" target="_blank" rel="noopener">Emisora</a></figcaption>
+  <iframe src="emisora.html" width="992" height="908" title="Emisora" loading="lazy"></iframe>
+  
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="receptora.html" target="_blank" rel="noopener">Receptora</a></figcaption>
+  <iframe src="receptora.html" width="992" height="908" title="Receptora" loading="lazy"></iframe>
+  
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="error-carga.html" target="_blank" rel="noopener">Error al cargar especies</a></figcaption>
+  <iframe src="error-carga.html" width="992" height="908" title="Error al cargar especies" loading="lazy"></iframe>
+  
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="faltan-datos.html" target="_blank" rel="noopener">Faltan datos obligatorios</a></figcaption>
+  <iframe src="faltan-datos.html" width="992" height="908" title="Faltan datos obligatorios" loading="lazy"></iframe>
+  
+</figure>
+  </div>
+</section>
+<section id="detalle">
+  <h2>Detalle de la operación</h2>
+  <p>Con más de dos tipos de instrumento se muestran chips por tipo; con una o dos especies, el detalle es directo.</p>
+  <div class="row">
+<figure style="width:800px">
+  <figcaption><a href="detalle.html" target="_blank" rel="noopener">Detalle de la operación</a></figcaption>
+  <iframe src="detalle.html" width="800" height="908" title="Detalle de la operación" loading="lazy"></iframe>
+  
+</figure>
+<figure style="width:800px">
+  <figcaption><a href="detalle-una-especie.html" target="_blank" rel="noopener">Detalle con una especie</a></figcaption>
+  <iframe src="detalle-una-especie.html" width="800" height="908" title="Detalle con una especie" loading="lazy"></iframe>
+  
+</figure>
+<figure style="width:800px">
+  <figcaption><a href="detalle-dos-especies.html" target="_blank" rel="noopener">Detalle con dos especies</a></figcaption>
+  <iframe src="detalle-dos-especies.html" width="800" height="908" title="Detalle con dos especies" loading="lazy"></iframe>
+  
+</figure>
+  </div>
+</section>
+<section id="pasos">
+  <h2>Paso a paso: buscar, seleccionar, editar y quitar</h2>
+  <p>Búsqueda y selección: pasos 3 a 6. Edición: 7 a 9. Quitar: 10 y 11.</p>
+  <div class="row">
+<figure style="width:992px">
+  <figcaption><a href="paso-01.html" target="_blank" rel="noopener">Paso 1 · Completar los datos obligatorios</a></figcaption>
+  <iframe src="paso-01.html" width="992" height="908" title="Paso 1 · Completar los datos obligatorios" loading="lazy"></iframe>
+  <div class="note"><p>Tipo de transferencia (Emisora) y país (Argentina) vienen por defecto.</p><p>Obligatorios: Agente y Comitente de la contraparte.<br>Opcionales: Observaciones y Adjuntos.</p><p>Las especies de la cuenta ya están cargadas desde que se abre el panel.</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-02.html" target="_blank" rel="noopener">Paso 2 · Abrir el selector de especies</a></figcaption>
+  <iframe src="paso-02.html" width="992" height="908" title="Paso 2 · Abrir el selector de especies" loading="lazy"></iframe>
+  <div class="note"><p>Tocar «Seleccionar especies» abre el desplegable con todas las especies de la cuenta: tipo, ticker, descripción y disponible.</p><p>Las que no se pueden transferir aparecen grisadas, con el motivo, y no se pueden elegir.</p><p>Se cierra tocando afuera o con Esc.</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-03.html" target="_blank" rel="noopener">Paso 3 · Buscar una especie</a></figcaption>
+  <iframe src="paso-03.html" width="992" height="908" title="Paso 3 · Buscar una especie" loading="lazy"></iframe>
+  <div class="note"><p>Escribir ticker o nombre (ej.: GGA). La lista se filtra mientras se escribe y la coincidencia queda resaltada.</p><p>La cruz borra solo la búsqueda: el desplegable sigue abierto para buscar otra.</p><p>Enter agrega la primera especie de la lista.</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-04.html" target="_blank" rel="noopener">Paso 4 · Elegir especies una por una</a></figcaption>
+  <iframe src="paso-04.html" width="992" height="908" title="Paso 4 · Elegir especies una por una" loading="lazy"></iframe>
+  <div class="note"><p>Tocar una especie la agrega con todo su disponible. Queda marcada con ✓ y «Agregada · Editar».</p><p>El desplegable sigue abierto para elegir varias seguidas.</p><p>Cada especie nueva aparece arriba de la tabla.</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-05.html" target="_blank" rel="noopener">Paso 5 · Seleccionar un grupo</a></figcaption>
+  <iframe src="paso-05.html" width="992" height="908" title="Paso 5 · Seleccionar un grupo" loading="lazy"></iframe>
+  <div class="note"><p>Buscar algo en común (ej.: GD) y tocar «Seleccionar las N».</p><p>Agrega todas las especies encontradas de una vez, con todo su disponible. Las no transferibles quedan afuera.</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-06.html" target="_blank" rel="noopener">Paso 6 · Seleccionar todas</a></figcaption>
+  <iframe src="paso-06.html" width="992" height="908" title="Paso 6 · Seleccionar todas" loading="lazy"></iframe>
+  <div class="note"><p>Sin búsqueda, «Seleccionar todas» agrega todas las especies transferibles de la cuenta.</p><p>El mismo botón pasa a «Quitar todas». El campo muestra «N de N especies seleccionadas».</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-07.html" target="_blank" rel="noopener">Paso 7 · Revisar y ajustar cantidades</a></figcaption>
+  <iframe src="paso-07.html" width="992" height="908" title="Paso 7 · Revisar y ajustar cantidades" loading="lazy"></iframe>
+  <div class="note"><p>Cada especie entra con todo su disponible. Para transferir una parte, escribir la cantidad en «A transferir».</p><p>Si supera el disponible o queda vacía, la fila se marca en rojo.</p><p>El total se actualiza en la barra fija de abajo.</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-08.html" target="_blank" rel="noopener">Paso 8 · Buscar una especie ya agregada</a></figcaption>
+  <iframe src="paso-08.html" width="992" height="908" title="Paso 8 · Buscar una especie ya agregada" loading="lazy"></iframe>
+  <div class="note"><p>Para editar una especie entre muchas, no hace falta recorrer la tabla: buscarla en el mismo desplegable.</p><p>Si ya está agregada aparece como «Agregada · Editar».</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-09.html" target="_blank" rel="noopener">Paso 9 · Editar su cantidad</a></figcaption>
+  <iframe src="paso-09.html" width="992" height="908" title="Paso 9 · Editar su cantidad" loading="lazy"></iframe>
+  <div class="note"><p>Al tocarla, el desplegable se cierra, la tabla se desplaza hasta esa especie, la fila queda resaltada y el cursor en la cantidad.</p><p>El resaltado se mantiene hasta terminar de editar (Enter o salir del campo).</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-10.html" target="_blank" rel="noopener">Paso 10 · Quitar una especie o un grupo</a></figcaption>
+  <iframe src="paso-10.html" width="992" height="908" title="Paso 10 · Quitar una especie o un grupo" loading="lazy"></iframe>
+  <div class="note"><p>Una especie: tacho de su fila.</p><p>Un grupo: buscarlo (ej.: GD) y tocar «Quitar las N» en el desplegable.</p><p>Todas: tacho del encabezado de la tabla.</p></div>
+</figure>
+<figure style="width:992px">
+  <figcaption><a href="paso-11.html" target="_blank" rel="noopener">Paso 11 · Quitar todas y deshacer</a></figcaption>
+  <iframe src="paso-11.html" width="992" height="908" title="Paso 11 · Quitar todas y deshacer" loading="lazy"></iframe>
+  <div class="note"><p>Al quitar todas aparece unos segundos «Se quitaron N especies · Deshacer».</p><p>Deshacer recupera todas las especies con las cantidades que tenían.</p></div>
+</figure>
+<figure style="width:800px">
+  <figcaption><a href="paso-12.html" target="_blank" rel="noopener">Paso 12 · Detalle de la operación</a></figcaption>
+  <iframe src="paso-12.html" width="800" height="908" title="Paso 12 · Detalle de la operación" loading="lazy"></iframe>
+  <div class="note"><p>Al tocar Continuar se ve el detalle: datos de la operación, especies a transferir (con chips por tipo si hay más de dos tipos) y el código de 4 dígitos.</p><p>Volver para corregir, Confirmar para operar.</p></div>
+</figure>
+  </div>
+</section>
+</body>
+</html>
